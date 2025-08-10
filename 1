@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温娜仙品查看器</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .button-container {
+            text-align: center;
+        }
+
+        button {
+            padding: 15px 32px;
+            font-size: 18px;
+            border: none;
+            background-color: #ff6b8b;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: #ff4a73;
+            transform: scale(1.05);
+        }
+
+        .progress-container {
+            width: 80%;
+            max-width: 600px;
+            display: none;
+        }
+
+        #progressBar {
+            width: 0;
+            height: 30px;
+            background-color: #4CAF50;
+            text-align: center;
+            line-height: 30px;
+            color: white;
+            border-radius: 15px;
+            transition: width 0.3s ease;
+        }
+
+        .image-container {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <!-- 初始按钮区域 -->
+    <div class="button-container">
+        <button onclick="startLoading()">点击观看温娜仙品😍😍😍</button>
+    </div>
+
+    <!-- 进度条区域 -->
+    <div class="progress-container">
+        <div id="progressBar"></div>
+    </div>
+
+    <!-- 图片显示区域（保持结构但功能调整为跳转） -->
+    <div class="image-container">
+        <img src="" alt="温娜仙品图片" id="targetImage">
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const buttonContainer = document.querySelector('.button-container');
+        const progressContainer = document.querySelector('.progress-container');
+        const progressBar = document.getElementById('progressBar');
+        const imageContainer = document.querySelector('.image-container');
+        // 目标图片链接
+        const targetUrl = "https://private-user-images.githubusercontent.com/216901459/476353991-0307352c-af17-445b-b6ff-4e7023562a64.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NTQ4MzAwOTMsIm5iZiI6MTc1NDgyOTc5MywicGF0aCI6Ii8yMTY5MDE0NTkvNDc2MzUzOTkxLTAzMDczNTJjLWFmMTctNDQ1Yi1iNmZmLTRlNzAyMzU2MmE2NC5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUwODEwJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MDgxMFQxMjQzMTNaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0zYmQwZjQ2ZWU2OGU5ZDI5ODQ1MDczMTM3Y2FkYWZjOTRhNmNhNGI2YmM1OTMwOTBhZjU3MTY5MzBkNjY4ZmZmJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.j7D5tQDvSgbeC-vD6BcBCQlKRliIqGsi-dcLP2fdsU8";
+        
+        // 开始加载过程
+        function startLoading() {
+            // 隐藏按钮，显示进度条
+            buttonContainer.style.display = 'none';
+            progressContainer.style.display = 'block';
+            
+            let width = 0;
+            const interval = setInterval(frame, 30); // 控制进度条速度
+            
+            function frame() {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    // 进度条完成后隐藏，打开目标链接
+                    progressContainer.style.display = 'none';
+                    // 在新窗口打开链接
+                    window.open(targetUrl, '_blank');
+                    // 可选：在当前页面跳转
+                    // window.location.href = targetUrl;
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                    progressBar.innerHTML = width + '%';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
